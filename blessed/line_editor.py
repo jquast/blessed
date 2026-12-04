@@ -500,7 +500,7 @@ class LineEditor:  # pylint: disable=too-many-instance-attributes
         return LineEditResult()
 
     def _find_word_left(self) -> int:
-        pos = self._cursor - 1
+        pos = self._cursor
         while pos > 0 and not self._buf[pos - 1].isalnum():
             pos -= 1
         while pos > 0 and self._buf[pos - 1].isalnum():
