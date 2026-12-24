@@ -13,7 +13,7 @@ link.
    ffmpeg -i blessed_demo_6.mov -pix_fmt rgb8 -r 24 -f gif - \
       | gifsicle --optimize=3 --delay=3 --resize-width 800 > blessed_demo_6.gif
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/blessed_demo_intro.gif
+.. figure:: https://jquast.github.io/python-blessed/blessed_demo_intro.gif
    :alt: Animations of x11-colorpicker.py, bounce.py, worms.py, and plasma.py
 
    :ref:`x11-colorpicker.py`, :ref:`bounce.py`, :ref:`worms.py`, and :ref:`plasma.py`.
@@ -41,7 +41,7 @@ https://github.com/jquast/blessed/blob/master/bin/cellestial.py
         -lavfi "fps=12,scale=640:-1:flags=lanczos[x];[x][1:v]paletteuse"
       gifsicle --optimize=3 --lossy=50 output.gif > final.gif
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_cellestial.gif
+.. figure:: https://jquast.github.io/python-blessed/demo_cellestial.gif
 
 This is an Elementary Cellular Automata browser, of the visualizations made popular by Stephen
 Wolfram. A popular "rule 30" is first displayed with random initial values and can be manipulated
@@ -120,7 +120,7 @@ progress_bar.py
 ---------------
 https://github.com/jquast/blessed/blob/master/bin/progress_bar.py
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/blessed_progress_bar.gif
+.. figure:: https://jquast.github.io/python-blessed/blessed_progress_bar.gif
 
 This program demonstrates a simple ascii progress bar along with the ``OSC 9;4`` progress bar
 notification sequence using :meth:`~.Terminal.progress_bar`.
@@ -206,7 +206,7 @@ mouse_paint.py
 --------------
 https://github.com/jquast/blessed/blob/master/bin/mouse_paint.py
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/mouse_paint.gif
+.. figure:: https://jquast.github.io/python-blessed/mouse_paint.gif
 
 This is a basic "paint" program using :ref:`mouse input` with the :ref:`report_motion` feature.
 
@@ -229,7 +229,7 @@ https://github.com/jquast/blessed/blob/master/bin/text_sizing_protocol.py
 This program demonstrates the various uses of :meth:`~.Terminal.text_sized`, the ``OSC 66``
 `kitty text sizing protocol <https://sw.kovidgoyal.net/kitty/text-sizing-protocol/>`_.
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/blessed_text_sizing_demo.png
+.. figure:: https://jquast.github.io/python-blessed/blessed_text_sizing_demo.png
 
 .. _detect-tofus.py:
 
@@ -248,7 +248,7 @@ scroller.py
 -----------
 https://github.com/jquast/blessed/blob/master/bin/scroller.py
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/blessed_text_sizing.gif
+.. figure:: https://jquast.github.io/python-blessed/blessed_text_sizing.gif
 
 A classic sine-wave "demoscene" text scroller effect that uses :meth:`~.Terminal.text_sized`, the
 ``OSC 66`` `kitty text sizing protocol <https://sw.kovidgoyal.net/kitty/text-sizing-protocol/>`_.

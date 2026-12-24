@@ -1,7 +1,7 @@
 Terminal
 ========
 
-.. image:: https://dxtz6bzwq9sxx.cloudfront.net/demo_terminal_walkthrough.gif
+.. image:: https://jquast.github.io/python-blessed/demo_terminal_walkthrough.gif
     :alt: A visual example of the below interaction with the Terminal class, in IPython.
 
 Blessed provides just **one** top-level object: :class:`~.Terminal`.  Instantiating a
@@ -113,7 +113,7 @@ allows creating clickable links of text.
 
 Hover your cursor over ``documentation``, and it should highlight as a clickable URL.
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_basic_hyperlink.gif
+.. figure:: https://jquast.github.io/python-blessed/demo_basic_hyperlink.gif
    :alt: Animation of running code example and clicking a hyperlink
 
 Window Title
@@ -166,7 +166,7 @@ parameter accepts a 'state' and 'value' argument.  The *value* parameter is requ
 
 Example program, :ref:`progress_bar.py`:
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/blessed_progress_bar.gif
+.. figure:: https://jquast.github.io/python-blessed/blessed_progress_bar.gif
 
 .. literalinclude:: ../bin/progress_bar.py
    :language: python

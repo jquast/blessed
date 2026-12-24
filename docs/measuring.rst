@@ -197,7 +197,7 @@ fractional font scaling, and alignment:
     # and it may also be aligned
     print(term.center(term.reverse_yellow(term.text_sized('Big Yellow', scale=2, vertical_align='bottom'))))
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/blessed_text_sizing_repl_output.png
+.. figure:: https://jquast.github.io/python-blessed/blessed_text_sizing_repl_output.png
 
 .. note:: Because the first call to :meth:`~.Terminal.text_sized` will cause the side effect
     of writing destructive spaces to the columns and row following the current cursor position as
@@ -248,7 +248,7 @@ SIGWINCH_ signals on Unix systems.
             if inp == 'q':
                 break
 
-.. image:: https://dxtz6bzwq9sxx.cloudfront.net/demo_resize_window.gif
+.. image:: https://jquast.github.io/python-blessed/demo_resize_window.gif
     :alt: A visual animated example of the on_resize() function callback
 
 .. warning:: SIGWINCH has limitations:
