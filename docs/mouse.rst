@@ -187,7 +187,7 @@ especially ``MOUSE_MOTION``, tracking the :attr:`Keystroke.mouse_yx` coordinate.
    :language: python
    :linenos:
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/mouse_paint.gif
+.. figure:: https://jquast.github.io/python-blessed/mouse_paint.gif
 
 Painting is done while the left mouse button is held down, tracking both
 ``MOUSE_LEFT`` and ``MOUSE_LEFT_MOTION``, erased with ``MOUSE_RIGHT``, and color

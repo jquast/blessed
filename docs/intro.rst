@@ -21,7 +21,7 @@ capabilities.
 
     print(term.move_down(2) + 'You pressed ' + term.bold(repr(inp)))
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_basic_intro.gif
+.. figure:: https://jquast.github.io/python-blessed/demo_basic_intro.gif
    :alt: Animation of running the code example
 
 It's meant to be *fun* and *easy*, to do basic terminal graphics and styling with Python using
@@ -37,35 +37,35 @@ Full documentation at https://blessed.readthedocs.io/en/latest/
 Examples
 --------
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/blessed_demo_intro.gif
+.. figure:: https://jquast.github.io/python-blessed/blessed_demo_intro.gif
    :alt: animations of x11-colorpicker.py, bounce.py, worms.py, and plasma.py
 
    x11-colorpicker.py_, bounce.py_, worms.py_, and plasma.py_ demonstration
    programs from our repository.
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_cellestial.gif
+.. figure:: https://jquast.github.io/python-blessed/demo_cellestial.gif
    :alt: colored and dimensional cellular automata in scrolling animation
 
    cellestial.py_ demonstration program from our repository.
 
 Exemplary 3rd-party examples which use *blessed*,
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_3rdparty_voltron.png
+.. figure:: https://jquast.github.io/python-blessed/demo_3rdparty_voltron.png
    :alt: Screenshot of 'Voltron' (By the author of Voltron, from their README).
 
    Voltron_ is an extensible debugger UI toolkit written in Python
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_3rdparty_cursewords.gif
+.. figure:: https://jquast.github.io/python-blessed/demo_3rdparty_cursewords.gif
    :alt: Animation of 'cursewords' (By the author of cursewords, from their README).
 
    cursewords_ is "graphical" command line program for solving crossword puzzles in the terminal.
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_3rdparty_dashing.gif
+.. figure:: https://jquast.github.io/python-blessed/demo_3rdparty_dashing.gif
    :alt: Animations from 'Dashing' (By the author of Dashing, from their README)
 
    Dashing_ is a library to quickly create terminal-based dashboards.
 
-.. figure:: https://dxtz6bzwq9sxx.cloudfront.net/demo_3rdparty_enlighten.gif
+.. figure:: https://jquast.github.io/python-blessed/demo_3rdparty_enlighten.gif
    :alt: Animations from 'Enlighten' (By the author of Enlighten, from their README)
 
    Enlighten_ is a console progress bar library that allows simultaneous output without redirection.

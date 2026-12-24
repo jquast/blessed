@@ -51,25 +51,14 @@ many_columns_params = [1, 10]
 
 
 def envvar_enabled(envvar):
-    """
-    Return True if environment variable is set and enabled
-
-    unset values, 'no', 0, and 'false' and treated as False regardless of case
-    All other values are considered True
-    """
-
-    value = os.environ.get(envvar, False)
-
-    if value is False:
-        return value
-
-    if value.lower() in {'no', 'false'}:
+    """Whether 'envvar' environment value is set to any value, and not '0', 'false' or 'no'."""
+    value = os.environ.get(envvar)
+    if not value:
+        # unset or empty
         return False
-
-    try:
-        return bool(int(value))
-    except ValueError:
-        return True
+    if value.lower() in {'no', 'false', '0'}:
+        return False
+    return True
 
 
 TEST_FULL = envvar_enabled('TEST_FULL')
