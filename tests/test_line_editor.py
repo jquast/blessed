@@ -1,6 +1,9 @@
 """Tests for blessed.line_editor."""
 # pylint: disable=too-many-positional-arguments
 
+# std imports
+from typing import Optional
+
 # 3rd party
 import pytest
 from wcwidth import iter_graphemes, width as wcswidth
@@ -819,6 +822,36 @@ class TestLineEditorMaxWidth:
         r = ed.feed_key("x")
         r = ed.feed_key("y")
         assert r.bell == "\a"
+
+    @pytest.mark.parametrize("reset_key,remaining", [
+        (None, ""), (_ENTER, ""), (_CTRL_C, ""), (_CTRL_Z, "a"), (_UP, "h"),
+    ], ids=["clear", "submit", "interrupt", "undo", "history"])
+    def test_limit_bell_resets_when_buffer_shortens(
+        self, reset_key: Optional[str], remaining: str,
+    ) -> None:
+        """Ring again when the buffer has had room for another character."""
+        history = History()
+        history.add("h")
+        ed = _editor("ab", history=history, limit=2)
+        assert ed.feed_key("!").bell == "\a"
+        if reset_key is None:
+            ed.clear()
+        else:
+            ed.feed_key(reset_key)
+        assert ed.line == remaining
+        assert ed.insert_text("x" * (ed.limit - len(remaining))).changed
+        assert ed.feed_key("!").bell == "\a"
+        assert ed.feed_key("!").bell == ""
+
+    def test_limit_bell_stays_silent_when_history_is_full(self) -> None:
+        """Keep the bell silent if recalling history leaves the buffer full."""
+        history = History()
+        history.add("xy")
+        ed = _editor("ab", history=history, limit=2)
+        assert ed.feed_key("!").bell == "\a"
+        ed.feed_key(_UP)
+        assert ed.line == "xy"
+        assert ed.feed_key("!").bell == ""
 
     def test_needs_hscroll_false_when_limit_fits(self) -> None:
         """Test hscroll is disabled when limit fits within max_width."""

@@ -389,6 +389,7 @@ class LineEditor:  # pylint: disable=too-many-instance-attributes
         self._cursor = 0
         self._scroll_offset = 0
         self._navigating_history = False
+        self._maybe_reset_limit_bell()
 
     def set_password_mode(self, enabled: bool) -> None:
         """Toggle password masking on or off."""
@@ -450,11 +451,13 @@ class LineEditor:  # pylint: disable=too-many-instance-attributes
     def _set_text(self, text: str) -> None:
         self._buf = list(iter_graphemes(text))
         self._cursor = len(self._buf)
+        self._maybe_reset_limit_bell()
 
     def _undo(self) -> LineEditResult:
         if not self._undo_stack:
             return LineEditResult()
         self._buf, self._cursor = self._undo_stack.pop()
+        self._maybe_reset_limit_bell()
         return LineEditResult(changed=True)
 
     def _handle_enter(self) -> LineEditResult:
