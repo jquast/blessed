@@ -269,13 +269,6 @@ _RGB_TO_CUBE_IDX = tuple(
 # Precomputed RGB to cube value mapping for each RGB value (0-255)
 _RGB_TO_CUBE_VAL = tuple(_CUBE_LEVELS[_RGB_TO_CUBE_IDX[v]] for v in range(256))
 
-# Precomputed grayscale index mapping from brightness value (0-255) to gray index (0-23)
-# Formula: 8 + 10*i gives gray values, so i = (v-8)/10, clamped to [0,23]
-_GRAY_IDX_FROM_V = tuple(
-    0 if v < 8 else 23 if v > 238 else int(round((v - 8) / 10.0))
-    for v in range(256)
-)
-
 # Precomputed gray values for each gray index (0-23)
 _GRAY_VAL_FROM_IDX = tuple(8 + 10 * i for i in range(24))
 
@@ -316,9 +309,12 @@ def xterm256gray_from_rgb(red: int, green: int, blue: int) -> Tuple[int, _RGB]:
     :rtype: tuple
     """
     # Grayscale candidate (indices 232-255):
-    # 24 grays with values 8+10*i
-    brightness = (red + green + blue) // 3
-    gray_idx_offset = _GRAY_IDX_FROM_V[brightness]
+    # 24 grays with values 8+10*i.  Pick the gray nearest the mean
+    # brightness without flooring the mean first: flooring (13, 14, 13)
+    # to 13 would select gray 8 even though the mean, 13.33, is nearer
+    # gray 18.  In integer terms the nearest offset is
+    # floor((mean - 8) / 10 + 0.5) == (red + green + blue - 9) // 30.
+    gray_idx_offset = max(0, min(23, (red + green + blue - 9) // 30))
     gray_idx = 232 + gray_idx_offset
     gray_val = _GRAY_VAL_FROM_IDX[gray_idx_offset]
     gray_rgb = (gray_val, gray_val, gray_val)
