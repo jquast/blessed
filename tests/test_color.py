@@ -201,6 +201,21 @@ def test_rgb_to_xterm_gray_index():
     child()
 
 
+def test_xterm256gray_from_rgb_nearest():
+    """The grayscale candidate is the gray nearest the mean brightness."""
+    from blessed.color import xterm256gray_from_rgb
+
+    # Mean brightness 13.33 is nearer gray 18 than gray 8; flooring the
+    # mean to 13 first used to select gray 8 (index 232).
+    assert xterm256gray_from_rgb(13, 14, 13) == (233, (18, 18, 18))
+    assert xterm256gray_from_rgb(14, 14, 13) == (233, (18, 18, 18))
+    # Controls: exact grays and the ends of the ramp are unchanged.
+    assert xterm256gray_from_rgb(8, 8, 8) == (232, (8, 8, 8))
+    assert xterm256gray_from_rgb(128, 128, 128) == (244, (128, 128, 128))
+    assert xterm256gray_from_rgb(0, 0, 0) == (232, (8, 8, 8))
+    assert xterm256gray_from_rgb(255, 255, 255) == (255, (238, 238, 238))
+
+
 def test_256_downconvert_cube_vs_gray_choice():
     """Test 256-color cube vs grayscale selection logic"""
     def child():
