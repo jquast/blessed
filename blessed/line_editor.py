@@ -235,12 +235,13 @@ class LineEditor:  # pylint: disable=too-many-instance-attributes
             text = self.line
             cursor_col = self._cursor_display_col()
             suggestion = self._get_suggestion()
-        if self._needs_hscroll():
+        if self.max_width > 0:
             content_w = self._wcswidth(text) + self._wcswidth(suggestion)
-            offset = self._compute_scroll(cursor_col, content_w)
-            return self._apply_sgr(self._apply_hscroll(
-                text, suggestion, cursor_col, self.max_width,
-                self.ellipsis, scroll_offset=offset))
+            if self._needs_hscroll(content_w):
+                offset = self._compute_scroll(cursor_col, content_w)
+                return self._apply_sgr(self._apply_hscroll(
+                    text, suggestion, cursor_col, self.max_width,
+                    self.ellipsis, scroll_offset=offset))
         return self._apply_sgr(
             DisplayState(text=text, cursor=cursor_col, suggestion=suggestion))
 
@@ -394,8 +395,8 @@ class LineEditor:  # pylint: disable=too-many-instance-attributes
         """Toggle password masking on or off."""
         self._password_mode = enabled
 
-    def _needs_hscroll(self) -> bool:
-        return self.max_width > 0 and not 0 < self.limit <= self.max_width
+    def _needs_hscroll(self, content_width: int) -> bool:
+        return content_width > self.max_width or not 0 < self.limit <= self.max_width
 
     def _compute_scroll(self, cursor_col: int, content_width: int) -> int:
         usable = self.max_width
