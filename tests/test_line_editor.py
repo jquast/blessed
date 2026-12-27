@@ -778,6 +778,20 @@ class TestLineEditorMaxWidth:
         total = wcswidth(ds.text) + wcswidth(ds.suggestion)
         assert total <= 10
 
+    def test_max_width_clips_wide_graphemes_with_a_short_limit(self) -> None:
+        """Test that a grapheme limit cannot substitute for a display width limit."""
+        ed = _editor("\u754c" * 6, max_width=8, limit=8)
+        ds = ed.display
+        assert ds.overflow_left
+        assert ds.cursor <= ed.max_width
+        assert wcswidth(ed.ellipsis + ds.text) <= ed.max_width
+
+        ed.feed_key(_HOME)
+        ds = ed.display
+        assert ds.overflow_right
+        assert ds.cursor == 0
+        assert wcswidth(ds.text + ed.ellipsis) <= ed.max_width
+
     def test_max_width_cursor_stays_visible(self) -> None:
         """Test cursor stays within visible max_width region."""
         ed = _editor("a" * 50, max_width=10)
@@ -823,7 +837,7 @@ class TestLineEditorMaxWidth:
     def test_needs_hscroll_false_when_limit_fits(self) -> None:
         """Test hscroll is disabled when limit fits within max_width."""
         ed = LineEditor(max_width=10, limit=5)
-        assert ed._needs_hscroll() is False
+        assert ed._needs_hscroll(0) is False
         ds = ed.display
         assert ds.overflow_left is False
         assert ds.overflow_right is False
