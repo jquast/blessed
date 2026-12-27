@@ -343,6 +343,18 @@ class TestLineEditorCursorMovement:
         ed.feed_key(_WORD_LEFT)
         assert ed._cursor == 0
 
+    @pytest.mark.parametrize("text,expected", [
+        ("a b", 2),
+        ("foo b", 4),
+        ("foo  b", 5),
+        ("foo b ", 4),
+        ("x", 0),
+    ])
+    def test_word_left_single_char_word(self, text: str, expected: int) -> None:
+        """Test word-left stops at the start of a one-character word."""
+        ed = _editor(text, _WORD_LEFT)
+        assert ed._cursor == expected
+
     def test_word_right(self) -> None:
         """Test word-right jumps to next word boundary."""
         ed = _editor("hello world", _HOME, _WORD_RIGHT)
@@ -452,6 +464,13 @@ class TestLineEditorKillRing:
         r = ed.feed_key(_CTRL_W)
         assert r.changed is True
         assert ed.line == "hello "
+
+    def test_kill_word_back_single_char_word(self) -> None:
+        """Test Ctrl-W removes only a one-character previous word."""
+        ed = _editor("git commit -m x", _CTRL_W)
+        assert ed.line == "git commit -m "
+        ed.feed_key(_CTRL_Y)
+        assert ed.line == "git commit -m x"
 
     def test_yank(self) -> None:
         """Test Ctrl-Y yanks last killed text back."""
