@@ -16,6 +16,13 @@ from functools import lru_cache
 _RGB = Tuple[int, int, int]
 
 
+def validate_rgb(red: int, green: int, blue: int) -> None:
+    """Raise :exc:`ValueError` unless each component is in range 0-255."""
+    for name, value in (('red', red), ('green', green), ('blue', blue)):
+        if not 0 <= value <= 255:
+            raise ValueError(f'{name} component must be in range 0-255, got {value!r}')
+
+
 def rgb_to_xyz(red: int, green: int, blue: int) -> Tuple[float, float, float]:
     """
     Convert standard RGB color to XYZ color.
@@ -292,6 +299,7 @@ def xterm256color_from_rgb(red: int, green: int, blue: int) -> Tuple[int, _RGB]:
     :returns: Tuple (cube_index, (r, g, b)) representing the xterm cube index and RGB approximation
     :rtype: tuple
     """
+    validate_rgb(red, green, blue)
     # Find nearest candidate by "6x6x6 cube", (indices 16-231):
     # 6x6x6 cube with levels [0,95,135,175,215,255]
     r_idx = _RGB_TO_CUBE_IDX[red]

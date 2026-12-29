@@ -60,6 +60,20 @@ def test_color_rgb():
     child()
 
 
+@pytest.mark.parametrize('number_of_colors', [0, 16, 256, 1 << 24])
+@pytest.mark.parametrize('rgb', [(256, 0, 0), (0, -1, 0), (0, 0, 300)])
+def test_color_rgb_rejects_out_of_range_components(number_of_colors, rgb):
+    """Out-of-range RGB components raise instead of emitting invalid sequences."""
+    t = TestTerminal(force_styling=True)
+    t.number_of_colors = number_of_colors
+    with pytest.raises(ValueError, match='component must be in range 0-255'):
+        t.color_rgb(*rgb)
+    with pytest.raises(ValueError, match='component must be in range 0-255'):
+        t.on_color_rgb(*rgb)
+    with pytest.raises(ValueError, match='component must be in range 0-255'):
+        t.rgb_downconvert(*rgb)
+
+
 def test_on_color_rgb():
     """Ensure expected sequence is returned"""
     def child():

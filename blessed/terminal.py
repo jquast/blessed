@@ -40,7 +40,8 @@ from wcwidth import center as wcwidth_center
 from wcwidth import list_term_programs
 
 # local
-from .color import COLOR_DISTANCE_ALGORITHMS, xterm256gray_from_rgb, xterm256color_from_rgb
+from .color import (COLOR_DISTANCE_ALGORITHMS, validate_rgb, xterm256gray_from_rgb,
+                    xterm256color_from_rgb)
 from .keyboard import (DEFAULT_ESCDELAY,
                        TERMINAL_QUERY_TIMEOUT_SECONDS,
                        Keystroke,
@@ -3509,6 +3510,7 @@ class Terminal():
         If the terminal does not support RGB color, the nearest supported
         color will be determined using :py:attr:`color_distance_algorithm`.
         """
+        validate_rgb(red, green, blue)
         if self.number_of_colors == 1 << 24:
             fmt_attr = f'\x1b[38;2;{red};{green};{blue}m'
             return FormattingString(fmt_attr, self.normal)
@@ -3558,6 +3560,7 @@ class Terminal():
         If the terminal does not support RGB color, the nearest supported
         color will be determined using :py:attr:`color_distance_algorithm`.
         """
+        validate_rgb(red, green, blue)
         if self.number_of_colors == 1 << 24:
             fmt_attr = f'\x1b[48;2;{red};{green};{blue}m'
             return FormattingString(fmt_attr, self.normal)
@@ -3614,6 +3617,7 @@ class Terminal():
         :returns: Color code of downconverted RGB color
         """
         # pylint: disable=too-many-locals
+        validate_rgb(red, green, blue)
 
         if self.number_of_colors == 0:
             # bit of a waste to downconvert to no color at all, the final
