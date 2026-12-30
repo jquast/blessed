@@ -343,6 +343,10 @@ class NullCallableString(str):
         """Class constructor."""
         return str.__new__(cls, '')
 
+    def __getnewargs__(self) -> Tuple[()]:
+        """Reconstruct the empty formatter without a string argument."""
+        return ()
+
     def __call__(self, *args: str) -> str:
         """
         Allow empty string to be callable, returning given string, if any.
