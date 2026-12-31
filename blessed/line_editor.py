@@ -361,7 +361,9 @@ class LineEditor:  # pylint: disable=too-many-instance-attributes
                 return handler(self)
             return LineEditResult()
         key_str = str(key)
-        if key_str and key_str.isprintable():
+        # A printable grapheme can contain non-printing code points, such as a ZWJ.
+        if key_str and (key_str.isprintable() or all(
+                g[0].isprintable() for g in iter_graphemes(key_str))):
             if self._at_limit():
                 return LineEditResult(
                     changed=False, bell=self._fire_limit_bell())
