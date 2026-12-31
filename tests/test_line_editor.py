@@ -376,11 +376,23 @@ class TestLineEditorGraphemeEditing:
         assert ed.line == "a"
         assert len(ed._buf) == 1
 
-    def test_backspace_flag_emoji(self) -> None:
-        """Test backspace removes entire flag emoji."""
+    @pytest.mark.parametrize("emoji", [
+        "\U0001f1fa\U0001f1f8",
+        "\U0001f468\u200d\U0001f33e",
+    ])
+    def test_feed_key_emoji(self, emoji: str) -> None:
+        """Test a flag or ZWJ emoji is inserted and deleted as a single unit."""
         ed = LineEditor()
-        ed.feed_key("\U0001f1fa\U0001f1f8")
+        assert ed.feed_key(emoji).changed
+        assert ed.line == emoji
         ed.feed_key(_BACKSPACE)
+        assert ed.line == ""
+
+    @pytest.mark.parametrize("key", ["\u200d", "a\x01b"])
+    def test_feed_key_nonprinting(self, key: str) -> None:
+        """Test a lone joiner or a control character still rejects the keystroke."""
+        ed = LineEditor()
+        assert not ed.feed_key(key).changed
         assert ed.line == ""
 
     def test_insert_text_grapheme_clusters(self) -> None:
