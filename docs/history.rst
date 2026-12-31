@@ -3,6 +3,10 @@
 Version History
 ===============
 
+Unreleased
+  * bugfix: formatting strings returned when terminal styling is disabled can now be pickled
+    and copied.
+
 1.53
   * change: type of :attr:`~Terminal.term_program` changed from ``Union[str,bool]`` to ``str``,
     :ghpull:`433`

@@ -602,6 +602,15 @@ def test_formattingstring_picklability():
     child()
 
 
+def test_unstyled_formatter_picklability(monkeypatch):
+    """A formatter can be pickled even when the terminal disables styling."""
+    monkeypatch.setenv('NO_COLOR', '1')
+    term = TestTerminal()
+    restored = pickle.loads(pickle.dumps(term.red))
+    assert restored == ''
+    assert restored('orange') == 'orange'
+
+
 def test_formattingotherstring_picklability():
     """Test pickle-ability of a FormattingOtherString."""
     def child():
