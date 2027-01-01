@@ -315,6 +315,7 @@ def test_hex_to_rgb():
 
     # 3-digit format (each digit doubled: a->aa, b->bb, c->cc)
     assert hex_to_rgb('#abc') == (170, 187, 204)
+    assert hex_to_rgb('AbC') == (170, 187, 204)
 
     # 6-digit format, with and without '#' prefix
     assert hex_to_rgb('#5a05cb') == (90, 5, 203)
@@ -324,16 +325,15 @@ def test_hex_to_rgb():
     assert hex_to_rgb('#28992c993499') == (40, 44, 52)
 
 
-def test_hex_to_rgb_invalid():
+@pytest.mark.parametrize("hex_color", [
+    '#gg', '#12345', '#1234567', '##abc', '#-1ff00', '00+1ff', '#f 1234', '#00001_23ffff',
+])
+def test_hex_to_rgb_invalid(hex_color):
     """Test invalid hex color raises ValueError."""
     from blessed.colorspace import hex_to_rgb
 
     with pytest.raises(ValueError):
-        hex_to_rgb('#gg')
-    with pytest.raises(ValueError):
-        hex_to_rgb('#12345')
-    with pytest.raises(ValueError):
-        hex_to_rgb('#1234567')
+        hex_to_rgb(hex_color)
 
 
 def test_rgb_to_hex():
