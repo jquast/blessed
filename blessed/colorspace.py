@@ -14,6 +14,7 @@ References,
 
 # std imports
 import collections
+from string import hexdigits
 from typing import Set, Dict, Tuple
 
 __all__ = (
@@ -46,11 +47,13 @@ def hex_to_rgb(hex_color: str) -> Tuple[int, int, int]:
     :returns: Tuple (r, g, b) with 8-bit values (0-255).
     :raises ValueError: If hex_color is not a valid hex color string.
     """
-    hex_color = hex_color.lstrip('#')
+    hex_color = hex_color.removeprefix('#')
     length = len(hex_color)
 
     if length not in (3, 6, 12):
         raise ValueError(f"Invalid hex color length: {length} (expected 3, 6, or 12)")
+    if any(char not in hexdigits for char in hex_color):
+        raise ValueError(f"Invalid hex color: {hex_color!r}")
 
     if length == 3:
         # 3-digit: #RGB -> expand each string digit
