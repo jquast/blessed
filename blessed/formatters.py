@@ -124,17 +124,20 @@ class ParameterizingString(str):
     """
 
     def __new__(cls, cap: str, normal: str = '',
-                name: str = '<not specified>') -> ParameterizingString:
+                name: str = '<not specified>',
+                clamp_negative: bool = False) -> ParameterizingString:
         """
-        Class constructor accepting 3 positional arguments.
+        Class constructor accepting 4 positional arguments.
 
         :arg str cap: parameterized string suitable for jinxed.tparm()
         :arg str normal: terminating sequence for this capability (optional).
         :arg str name: name of this terminal capability (optional).
+        :arg bool clamp_negative: clamp negative integer parameters to 0 (optional).
         """
         new = str.__new__(cls, cap)
         new._normal = normal
         new._name = name
+        new._clamp_negative = clamp_negative
         return new
 
     def __call__(self, *args: object) -> "FormattingString":
@@ -150,6 +153,8 @@ class ParameterizingString(str):
         :rtype: :class:`FormattingString` or :class:`NullCallableString`
         :returns: Callable string for given parameters
         """
+        if self._clamp_negative:
+            args = tuple(max(0, arg) if isinstance(arg, int) else arg for arg in args)
         try:
             attr = _tparm(self, args)
             return FormattingString(attr, self._normal)
@@ -524,4 +529,6 @@ def resolve_attribute(term: 'Terminal', attr: str) -> Union[ParameterizingString
     # that when called, performs and returns the final string after curses
     # capability lookup is performed.
     tparm_capseq = resolve_capability(term, attr)
-    return ParameterizingString(tparm_capseq, term.normal, attr)
+    clamp_negative = attr in {'move', 'move_x', 'move_y'}
+    return ParameterizingString(
+        tparm_capseq, term.normal, attr, clamp_negative=clamp_negative)
