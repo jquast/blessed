@@ -3460,22 +3460,26 @@ class Terminal():
     @property
     def move_left(self) -> FormattingOtherString:
         """Move cursor 1 cells to the left, or callable string for n>1 cells."""
-        return FormattingOtherString(self.cub1, ParameterizingString(self.cub))
+        return FormattingOtherString(
+            self.cub1, ParameterizingString(self.cub, clamp_negative=True))
 
     @property
     def move_right(self) -> FormattingOtherString:
         """Move cursor 1 or more cells to the right, or callable string for n>1 cells."""
-        return FormattingOtherString(self.cuf1, ParameterizingString(self.cuf))
+        return FormattingOtherString(
+            self.cuf1, ParameterizingString(self.cuf, clamp_negative=True))
 
     @property
     def move_up(self) -> FormattingOtherString:
         """Move cursor 1 or more cells upwards, or callable string for n>1 cells."""
-        return FormattingOtherString(self.cuu1, ParameterizingString(self.cuu))
+        return FormattingOtherString(
+            self.cuu1, ParameterizingString(self.cuu, clamp_negative=True))
 
     @property
     def move_down(self) -> FormattingOtherString:
         """Move cursor 1 or more cells downwards, or callable string for n>1 cells."""
-        return FormattingOtherString(self.cud1, ParameterizingString(self.cud))
+        return FormattingOtherString(
+            self.cud1, ParameterizingString(self.cud, clamp_negative=True))
 
     @property
     def color(self) -> Union[NullCallableString, ParameterizingString]:

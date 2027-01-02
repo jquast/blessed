@@ -612,6 +612,32 @@ def test_formatting_other_string(any_term):
     child(any_term)
 
 
+def test_negative_movement_parameters_clamped(any_term):
+    """Negative movement parameters are clamped to zero."""
+    def child(kind):
+        t = TestTerminal(stream=StringIO(), kind=kind, force_styling=True)
+
+        assert t.move(-5, 0) == t.move(0, 0)
+        assert t.move_xy(-1, -1) == t.move_xy(0, 0)
+        assert t.move_yx(-1, -1) == t.move_yx(0, 0)
+        assert t.move_x(-1) == t.move_x(0)
+        assert t.move_y(-1) == t.move_y(0)
+        assert t.move_left(-1) == t.move_left(0)
+        assert t.move_right(-1) == t.move_right(0)
+        assert t.move_up(-1) == t.move_up(0)
+        assert t.move_down(-1) == t.move_down(0)
+
+    child(any_term)
+
+    t = TestTerminal(stream=StringIO(), kind='xterm', force_styling=True)
+    assert t.move(-5, 0) == '\x1b[1;1H'
+    assert t.move_xy(-1, -1) == '\x1b[1;1H'
+    assert t.move_down(-1) == '\x1b[0B'
+    assert t.move_up(-1) == '\x1b[0A'
+    assert t.move_right(-1) == '\x1b[0C'
+    assert t.move_left(-1) == '\x1b[0D'
+
+
 def test_termcap_match_optional():
     """When match_optional is given, numeric matches are optional"""
     def child():
